@@ -1,13 +1,14 @@
- module Jekyll
+module Jekyll
   module HideCustomBibtex
     def hideCustomBibtex(input)
-	  keywords = @context.registers[:site].config['filtered_bibtex_keywords']
+      keywords = @context.registers[:site].config['filtered_bibtex_keywords']
+      input.each_line.filter_map do |line|
+        field = line[/^\s*(\w+)\s*=/, 1]
+        next if keywords.include?(field)
 
-	  keywords.each do |keyword|
-		input = input.gsub(/^.*\b#{keyword}\b *= *\{.*$\n/, '')
-	  end
-
-      return input
+        # Equal-contribution markers are for display only, not part of a surname.
+        field == 'author' ? line.gsub(/\*(?=,)/, '') : line
+      end.join
     end
   end
 end

@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-One paper is accepted by NeruIPS 2022!
+One paper was accepted at NeurIPS 2022!

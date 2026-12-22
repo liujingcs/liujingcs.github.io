@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Ecoformer is selected as a spotlight paper!
+EcoFormer was selected for a spotlight presentation at NeurIPS 2022!
